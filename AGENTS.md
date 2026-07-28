@@ -1,0 +1,54 @@
+# AGENTS.md
+
+Generic, tool-agnostic instructions for AI agents working in this repository.
+Tool-specific entry points (`CLAUDE.md`, `.github/copilot-instructions.md`,
+etc.) point back to this file — keep this as the single source of truth and
+update those only if a tool needs something genuinely tool-specific.
+
+## Project overview
+
+A collection of Arduino sketches for ESP32 dev boards. This is a hardware
+project, not a service or library — code here runs on physical
+microcontrollers.
+
+- Language/framework: C/C++ using the Arduino framework (`setup()`/`loop()`,
+  `pinMode`, `digitalWrite`, etc.).
+- Target hardware: ESP32 dev boards.
+- Build/flash: done **manually** by the user via the Arduino IDE. Agents
+  should not attempt to run builds, install ESP-IDF/PlatformIO toolchains, or
+  flash devices — just write/edit the sketch code.
+
+## Repository structure
+
+Each task/project lives in its own top-level folder, named after the task.
+This matches Arduino IDE requirements: a sketch's `.ino` file must have the
+same name as its containing folder (e.g. `blink_LED/blink_LED.ino`).
+
+Each task folder contains:
+- `<task_name>.ino` — the sketch itself.
+- `README.md` — a broader explanation of that specific task (hardware/pin
+  requirements, behavior, build notes, status). Read this before working on
+  the task.
+
+## Task index
+
+| Folder | Summary |
+|---|---|
+| [`blink_LED/`](blink_LED/README.md) | Blinks the onboard ESP32 LED (GPIO2) at 1 Hz using `digitalWrite` + `delay`. See [blink_LED/README.md](blink_LED/README.md) for details. |
+
+When adding a new task:
+1. Create a new top-level folder named after the task.
+2. Add `<task_name>.ino` inside it, matching the folder name.
+3. Add a `README.md` inside that folder describing the task in detail.
+4. Add a row to the table above summarizing it and linking to its folder.
+
+## Conventions
+
+- Keep sketches minimal — this is embedded/hobbyist code, not production
+  software. Don't add abstractions, error handling, or config layers beyond
+  what the task needs.
+- Comment only where the *why* isn't obvious (e.g. a specific pin choice tied
+  to a board quirk, a timing constraint). Don't narrate what the Arduino API
+  calls do.
+- Don't assume a specific ESP32 board variant unless stated in the task's
+  README — pinouts (especially the built-in LED pin) vary between boards.
