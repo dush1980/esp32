@@ -35,6 +35,7 @@ Each task folder contains:
 | Folder | Summary |
 |---|---|
 | [`blink_LED/`](blink_LED/README.md) | Blinks the onboard ESP32 LED (GPIO2) at 1 Hz using `digitalWrite` + `delay`. See [blink_LED/README.md](blink_LED/README.md) for details. |
+| [`status_blink_deep_sleep/`](status_blink_deep_sleep/README.md) | Blinks the onboard LED 3 times as a status signal, then deep sleeps for 1 hour before repeating. See [status_blink_deep_sleep/README.md](status_blink_deep_sleep/README.md) for details. |
 
 When adding a new task:
 1. Create a new top-level folder named after the task.
