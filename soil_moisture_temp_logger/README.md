@@ -1,9 +1,10 @@
 # Task: soil_moisture_temp_logger
 
 ## Summary
-Every hour, reads a capacitive soil moisture sensor and the ESP32's internal
-temperature sensor, and appends the result as a CSV row to a file in the
-board's onboard flash. Deep sleeps between readings. The log can be pulled
+Every 30 minutes, reads a capacitive soil moisture sensor and the ESP32's
+internal temperature sensor, appends the result as a CSV row to a file in
+the board's onboard flash, and blinks the onboard status LED 3 times as a
+visual confirmation. Deep sleeps between readings. The log can be pulled
 off the device later via the Serial Monitor.
 
 ## Files
@@ -24,10 +25,12 @@ off the device later via the Serial Monitor.
   temperature sensor (`temperatureRead()`), not an external sensor. This
   reads chip temperature, which runs a few degrees above ambient — treat it
   as a rough trend, not a precise ambient reading.
+- Status LED: `LED_PIN = 2` (GPIO2), the common built-in LED pin on most
+  ESP32 dev boards — verify against your specific board's pinout.
 
 ## File format
 CSV file at `/log.csv` on **LittleFS** (internal flash), one row appended
-per hourly wake:
+per wake (every 30 minutes):
 
 ```
 reading,moisture_raw,temp_c
@@ -45,7 +48,7 @@ reading,moisture_raw,temp_c
   changes over time rather than an absolute percentage.
 - `temp_c` — ESP32 internal die temperature in °C.
 
-At one row per hour, a year of logging is roughly 250KB — comfortably
+At one row per 30 minutes, a year of logging is roughly 500KB — comfortably
 within a typical LittleFS partition.
 
 ## Accessing the log
@@ -54,15 +57,15 @@ within a typical LittleFS partition.
 3. The full contents of `/log.csv` print to Serial. Copy it out and save it
    as a `.csv` file on your PC.
 4. Release BOOT and power-cycle the board (without holding it) to resume
-   normal hourly logging — while BOOT is held at boot, the sketch stays in
-   dump mode and does not log or sleep.
+   normal logging — while BOOT is held at boot, the sketch stays in dump
+   mode and does not log or sleep.
 
 ## Behavior
 1. `setup()` checks if the BOOT button is held. If so, it prints `/log.csv`
    over Serial and halts (dump mode).
 2. Otherwise, it reads the moisture sensor and internal temperature, appends
    one CSV row to `/log.csv` (writing the header first if the file is new),
-   then enters deep sleep for 1 hour.
+   blinks the status LED 3 times, then enters deep sleep for 30 minutes.
 3. Deep sleep resets the chip on wake — there is no `loop()` iteration.
    Execution restarts from `setup()`, repeating indefinitely.
 

@@ -2,10 +2,15 @@
 
 const int MOISTURE_PIN = 34;    // ADC1 channel; capacitive soil moisture sensor output
 const int DUMP_BUTTON_PIN = 0;  // BOOT button on most ESP32 dev boards (active LOW)
+const int LED_PIN = 2;          // Onboard status LED
 const char* LOG_PATH = "/log.csv";
 
-// Deep sleep for 1 hour, in microseconds (the unit esp_sleep_enable_timer_wakeup expects)
-const uint64_t SLEEP_DURATION_US = 60ULL * 60ULL * 1000000ULL;
+const int BLINK_COUNT = 3;
+const int BLINK_ON_MS = 200;
+const int BLINK_OFF_MS = 200;
+
+// Deep sleep for 30 minutes, in microseconds (the unit esp_sleep_enable_timer_wakeup expects)
+const uint64_t SLEEP_DURATION_US = 30ULL * 60ULL * 1000000ULL;
 
 // Prints the whole log file over Serial, for manual retrieval via the Arduino
 // IDE Serial Monitor. Entered by holding BOOT during power-on/reset.
@@ -39,6 +44,16 @@ int countLoggedReadings() {
   return lines > 0 ? lines - 1 : 0;
 }
 
+// Blinks the status LED 3 times as a visual "reading taken" signal.
+void blinkStatusLed() {
+  for (int i = 0; i < BLINK_COUNT; i++) {
+    digitalWrite(LED_PIN, HIGH);
+    delay(BLINK_ON_MS);
+    digitalWrite(LED_PIN, LOW);
+    delay(BLINK_OFF_MS);
+  }
+}
+
 void appendReading() {
   bool fileExists = LittleFS.exists(LOG_PATH);
   File file = LittleFS.open(LOG_PATH, fileExists ? "a" : "w");
@@ -58,6 +73,7 @@ void appendReading() {
 
 void setup() {
   pinMode(DUMP_BUTTON_PIN, INPUT_PULLUP);
+  pinMode(LED_PIN, OUTPUT);
   LittleFS.begin(true); // format on first-run mount failure
 
   if (digitalRead(DUMP_BUTTON_PIN) == LOW) {
@@ -69,6 +85,7 @@ void setup() {
   }
 
   appendReading();
+  blinkStatusLed();
 
   esp_sleep_enable_timer_wakeup(SLEEP_DURATION_US);
   esp_deep_sleep_start();
