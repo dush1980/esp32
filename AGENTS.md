@@ -36,6 +36,7 @@ Each task folder contains:
 |---|---|
 | [`blink_LED/`](blink_LED/README.md) | Blinks the onboard ESP32 LED (GPIO2) at 1 Hz using `digitalWrite` + `delay`. See [blink_LED/README.md](blink_LED/README.md) for details. |
 | [`status_blink_deep_sleep/`](status_blink_deep_sleep/README.md) | Blinks the onboard LED 3 times as a status signal, then deep sleeps for 1 hour before repeating. See [status_blink_deep_sleep/README.md](status_blink_deep_sleep/README.md) for details. |
+| [`soil_moisture_temp_logger/`](soil_moisture_temp_logger/README.md) | Reads a capacitive soil moisture sensor and the ESP32's internal temperature hourly, appends to a CSV log on LittleFS, and deep sleeps between readings. See [soil_moisture_temp_logger/README.md](soil_moisture_temp_logger/README.md) for details. |
 
 When adding a new task:
 1. Create a new top-level folder named after the task.
