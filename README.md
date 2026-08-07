@@ -14,6 +14,8 @@ folder's name).
 |---|---|
 | [`blink_LED/`](blink_LED/README.md) | Blinks the onboard ESP32 LED (GPIO2) at 1 Hz. |
 | [`status_blink_deep_sleep/`](status_blink_deep_sleep/README.md) | Blinks the onboard LED 3 times as a status signal, then deep sleeps for 1 hour before repeating. |
+| [`soil_moisture_temp_logger/`](soil_moisture_temp_logger/README.md) | Logs soil moisture and the ESP32's internal temperature to a CSV file every 30 minutes, blinking the status LED on each reading, retrievable via Serial. |
+| [`soil_moisture_temp_display/`](soil_moisture_temp_display/README.md) | Same sensing as the logger task, but shows the reading index, moisture, and temperature on an SSD1306 128x64 I2C OLED instead of storing them. |
 
 Each task folder contains the `.ino` sketch plus its own `README.md` with
 hardware/pin requirements, behavior, and status — read that before working on
