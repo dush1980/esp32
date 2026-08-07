@@ -20,7 +20,11 @@ microcontrollers.
 
 ## Repository structure
 
-Each task/project lives in its own top-level folder, named after the task.
+Each task has it's own branch as `task/<task_name>` e.g. `task/blink_LED`
+
+## Folder structure
+
+Each task lives in its own top-level folder, named after the task.
 This matches Arduino IDE requirements: a sketch's `.ino` file must have the
 same name as its containing folder (e.g. `blink_LED/blink_LED.ino`).
 
@@ -44,6 +48,10 @@ When adding a new task:
 2. Add `<task_name>.ino` inside it, matching the folder name.
 3. Add a `README.md` inside that folder describing the task in detail.
 4. Add a row to the table above summarizing it and linking to its folder.
+5. Fetch development branch from remote
+6. Create new branch from development branch as `task/<task_name>`
+7. Add a comment and commit the changes to new branch
+8. Push the changes to the remote
 
 ## Conventions
 
