@@ -4,9 +4,9 @@ A collection of Arduino sketches for ESP32 dev boards. This is a hardware
 project, not a service or library — each folder is a standalone sketch meant
 to be opened in the Arduino IDE and flashed to a physical ESP32.
 
-## Repository structure
+## Folder structure
 
-Each task/project lives in its own top-level folder, named after the task,
+Each task lives in its own top-level folder, named after the task,
 matching Arduino IDE conventions (a sketch's `.ino` file must share its
 folder's name).
 
