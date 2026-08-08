@@ -43,6 +43,10 @@ Each task folder contains:
 | [`soil_moisture_temp_logger/`](soil_moisture_temp_logger/README.md) | Reads a capacitive soil moisture sensor and the ESP32's internal temperature every 30 minutes, appends to a CSV log on LittleFS, blinks the status LED per reading, and deep sleeps between readings. See [soil_moisture_temp_logger/README.md](soil_moisture_temp_logger/README.md) for details. |
 | [`soil_moisture_temp_display/`](soil_moisture_temp_display/README.md) | Same 30-minute soil moisture/temperature reading and LED blink as the logger task, but shows the reading index, moisture, and temperature on an SSD1306 128x64 I2C OLED instead of storing them, then deep sleeps. See [soil_moisture_temp_display/README.md](soil_moisture_temp_display/README.md) for details. |
 
+When adding a new task, treat it as independent from existing tasks — don't
+reference, reuse, or build on prior tasks' code or behavior unless the prompt
+specifically mentions an old task by name.
+
 When adding a new task:
 1. Create a new top-level folder named after the task.
 2. Add `<task_name>.ino` inside it, matching the folder name.
@@ -63,3 +67,8 @@ When adding a new task:
   calls do.
 - Don't assume a specific ESP32 board variant unless stated in the task's
   README — pinouts (especially the built-in LED pin) vary between boards.
+- Where repeated logic within a task naturally forms a function, factor it
+  into a reusable function rather than copy-pasting. When practical, split
+  such functions out into their own file(s) alongside the `.ino` (the Arduino
+  IDE compiles all `.ino`/`.h`/`.cpp` files in a sketch folder together), so
+  the main sketch stays readable.
